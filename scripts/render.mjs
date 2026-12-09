@@ -60,8 +60,8 @@ try {
   const BRAND_LOGOS = ".tool-card .pixel { --pixel-color: var(--brand-fill, light-dark(oklch(from var(--brand, var(--ink)) min(l, 0.7) c h), oklch(from var(--brand, var(--ink)) max(l, 0.62) c h))); }";
 
   // Opens a page in a theme, freezes motion, makes the page transparent and sizes the viewport to it.
-  async function load(pathname, theme, css = "") {
-    await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: 900, deviceScaleFactor: 2, mobile: false });
+  async function load(pathname, theme, css = "", width = WIDTH) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 2, mobile: false });
     await send("Page.navigate", { url: `${SITE}${pathname}` });
     await sleep(3500); // fonts, images and intro effects
     await evaluate(`(() => {
@@ -70,12 +70,14 @@ try {
       style.textContent = ${JSON.stringify(
         "*, *::before, *::after { animation: none !important; transition: none !important; }"
         + " html, body, .shell, .main, .column { background: transparent !important; }"
-        + " .nub-hint { display: none !important; } .capture-hide { visibility: hidden !important; }",
+        + " .nub-hint { display: none !important; } .capture-hide { visibility: hidden !important; }"
+        // No scrollbar: one appearing mid-capture would shift the centred column sideways.
+        + " html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }",
       )} + ${JSON.stringify(css)};
       document.head.append(style);
     })()`);
     const height = await evaluate("document.documentElement.scrollHeight");
-    await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height, deviceScaleFactor: 2, mobile: false });
+    await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 2, mobile: false });
     await sleep(1200);
   }
 
@@ -92,24 +94,31 @@ try {
   const COLUMN = " .column { max-width: 960px !important; }";
 
   const PAGES = [
-    // Home: each feature card. Captured on the same 960px column as the stack, so GitHub scales
-    // both images alike (to about its own text size).
-    { path: "/", css: COLUMN, regions: `(() => { ${HELPERS}
-      return [...document.querySelectorAll(".featured-stack > *")].map((card, index) => {
+    // Home: each feature card on a half-width column (desktop layout; the phone layout turns the
+    // cards into a sideways scroller), so the two sit side by side in the README; both get the
+    // taller one's height so their edges line up.
+    { path: "/", css: " .column { max-width: 482px !important; }", regions: `(() => { ${HELPERS}
+      const cards = [...document.querySelectorAll(".featured-stack > *")];
+      const tallest = Math.max(...cards.map((c) => c.getBoundingClientRect().height));
+      cards.forEach((c) => { c.style.minHeight = tallest + "px"; });
+      return cards.map((card, index) => {
         const href = card.getAttribute("href") ?? card.querySelector("a")?.getAttribute("href") ?? "";
         return { name: "featured-" + href.split("/").filter(Boolean).pop(), href, index, text: text([card]), ...box([card]) };
       });
     })()` },
-    // Stack page: every category with its logo cards, as one compact image. Categories flow in two
-    // balanced columns (small ones like Design pack under bigger ones instead of leaving half-empty
-    // rows), two compact cards per row; the page title and footer are left out.
+    // Stack page: one column, one row per category: its name on the left, its tools as small chips
+    // (16px logo and name) wrapping on the right; the page title and footer are left out.
     { path: "/stack/", css: COLUMN
-      + " .column { display: block !important; columns: 2; column-gap: 28px; }"
+      + " .column { gap: 0 !important; }"
       + " .column > :not(.section) { display: none !important; }"
-      + " .column > .section { break-inside: avoid; gap: 8px !important; margin-bottom: 22px; }"
-      + " .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; padding-top: 10px !important; }"
-      + " .tool-card { padding: 4px 10px 4px 4px !important; gap: 10px !important; font-size: 14px !important; }"
-      + " .tool-card .pixel-tile { width: 40px !important; height: 32px !important; } " + BRAND_LOGOS, regions: `(() => { ${HELPERS}
+      + " .column > .section { display: grid !important; grid-template-columns: 150px 1fr; align-items: center; gap: 0 16px !important;"
+      + " padding: 9px 0; border-top: 1px solid var(--line); }"
+      + " .column > .section:last-of-type { border-bottom: 1px solid var(--line); }"
+      + " .tool-grid { display: flex !important; flex-wrap: wrap; gap: 6px !important; padding: 0 !important; border: 0 !important; }"
+      + " .tool-card { padding: 3px 10px 3px 3px !important; gap: 7px !important; font-size: 13px !important; border-radius: 9px !important; }"
+      + " .tool-card .pixel-tile { width: 26px !important; height: 22px !important; border-radius: 7px !important; }"
+      + " .tool-card .pixel-tile .pixel { width: 16px !important; height: 16px !important; }"
+      + " .tool-card-art { display: none !important; } " + BRAND_LOGOS, regions: `(() => { ${HELPERS}
       const groups = [...document.querySelectorAll(".column > .section")];
       return [{ name: "stack", text: text(groups), ...box(groups) }];
     })()` },
@@ -117,7 +126,7 @@ try {
 
   for (const theme of ["light", "dark"]) {
     for (const page of PAGES) {
-      await load(page.path, theme, page.css);
+      await load(page.path, theme, page.css, page.width);
       const regions = await evaluate(page.regions);
 
       // What the images show, minus the animated parts (the feature cards' moving backgrounds differ
