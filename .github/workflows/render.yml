@@ -1,0 +1,40 @@
+name: Render README images
+
+# Re-captures the README images from https://markmnl.dev so the profile keeps matching the site.
+# Weekly, and on demand after a site change (Actions → Render README images → Run workflow).
+on:
+  schedule:
+    - cron: "0 0 * * 1" # Mondays 08:00 Philippine time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # ubuntu-latest ships Google Chrome; render.mjs drives it directly, no dependencies.
+      - run: node scripts/render.mjs https://markmnl.dev
+        env:
+          CHROME: google-chrome
+      - name: Commit if anything changed
+        run: |
+          git add assets
+          if git diff --cached --quiet; then
+            echo "Images unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Re-render README images from markmnl.dev"
+          git push

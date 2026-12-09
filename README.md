@@ -1,58 +1,43 @@
-<h1 align="center">Hi, I'm Mark Christianiel Manalo <img src="https://raw.githubusercontent.com/ABSphreak/ABSphreak/master/gifs/Hi.gif" width="30" alt="Waving hand"></h1>
+<!-- The images are captured from https://markmnl.dev by scripts/render.mjs (light and dark), so this
+     profile looks like the site. A weekly workflow re-renders them; after a site change, run it by
+     hand: Actions → Render README images → Run workflow. -->
 
-<p align="center">
-  <strong>Software Developer in Progress</strong> · Building practical systems and thoughtful interfaces
-</p>
+<a href="https://markmnl.dev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+    <img src="assets/header-light.png" width="100%" alt="Mark Christianiel Manalo. Full-Stack Developer · BSIT Student. Batangas, Philippines. Open to internships. I build web and desktop apps end to end, tests first.">
+  </picture>
+</a>
 
-<table>
-  <tr>
-    <td width="42%" valign="middle" align="center">
-      <img src="./sepanu.png" width="320" alt="Mark's Octocat holding a laptop">
-    </td>
-    <td width="58%" valign="middle">
-      <h2>About me</h2>
-      <p>
-        I’m <strong>Mark</strong>, an aspiring software developer focused on building useful,
-        reliable applications with clear and considered user experiences.
-      </p>
-      <ul>
-        <li>🔭 Currently building a <strong>Online 3D Customization and Ordering System</strong>.</li>
-        <li>🌱 Learning how to design and build <strong>Web APIs</strong>
-        <li>🎨 Interested in <strong>system design</strong>, clean architecture, and UI/UX.</li>
-        <li>🧩 Enjoy turning real-world workflows into simple, maintainable software.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+In my fourth year at STI College Balayan, leading development of my capstone and freelancing as a web developer. Looking for an **internship in software development or QA**.
 
-## Tech I use
+**[Portfolio](https://markmnl.dev)** &nbsp;·&nbsp; [Case studies](https://markmnl.dev/projects/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/mark-christianiel-manalo/)
 
-<p>
-  <img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="C#">
-  <img src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET">
-  <img src="https://img.shields.io/badge/Blazor-512BD4?style=for-the-badge&logo=blazor&logoColor=white" alt="Blazor">
-  <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular">
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm">
-  <img src="https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white" alt="pnpm">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/Microsoft_SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="Microsoft SQL Server">
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Neon-00E599?style=for-the-badge&logo=neon&logoColor=black" alt="Neon">
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
-  <img src="https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white" alt="Sentry">
-  <img src="https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Swagger">
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas">
-  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy">
-</p>
+<br>
 
+<a href="https://markmnl.dev/projects/tabas/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/featured-tabas-dark.png">
+    <img src="assets/featured-tabas-light.png" width="100%" alt="Tabas, a Windows app: design the kit, print it right. Offline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls. Read the case study.">
+  </picture>
+</a>
+<a href="https://markmnl.dev/projects/sepanotch/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/featured-sepanotch-dark.png">
+    <img src="assets/featured-sepanotch-light.png" width="100%" alt="Sepanotch, for macOS, Windows, Android and iPhone: your AI limits, at the edge of the screen. Read the case study.">
+  </picture>
+</a>
 
-<p align="center">
-  <i>Open to learning, collaboration, and opportunities to build useful software.</i>
-</p>
+<a href="https://markmnl.dev/stack/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.png">
+    <img src="assets/stack-light.png" width="100%" alt="Stack. Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Three.js, HTML, CSS. Backend: Node.js, Fastify, NestJS, Rust, Python, C#, Java. Desktop and mobile: Tauri, Swift, Kotlin. Testing and workflow: Vitest, cargo test, test-driven development, spec-driven development, Agile. Data: PostgreSQL, Drizzle ORM, MySQL, MSSQL, SQL. Integrations: PayMongo, Clerk, Resend, Cloudflare R2, Upstash Redis, Neon, Sentry. AI tools: Claude Code, ChatGPT, Gemini. Tools and DevOps: Git, GitHub Actions, Docker, Linux VPS, Cloudflare Tunnel, Vercel, Oracle Cloud. Design: UI/UX design, graphic design.">
+  </picture>
+</a>
+
+<a href="https://markmnl.dev/certifications/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/certifications-dark.png">
+    <img src="assets/certifications-light.png" width="100%" alt="Certifications: AWS Academy Graduate, Cloud Foundations (Amazon Web Services, Dec 2026); Building RAG Apps Using MongoDB (MongoDB, Aug 2026); Prompt Like an Engineer (Cisco Networking Academy, Sep 2026). All six, with verification links, on the certifications page.">
+  </picture>
+</a>
