@@ -55,63 +55,81 @@ try {
   const shots = [];
   const fingerprint = {};
 
-  for (const theme of ["light", "dark"]) {
+  // Same logo colour as on hover on the site (a README can't hover): brand colour, or the gradient
+  // of a multicolour mark; logos whose brand is black keep the text colour.
+  const BRAND_LOGOS = ".tool-card .pixel { --pixel-color: var(--brand-fill, light-dark(oklch(from var(--brand, var(--ink)) min(l, 0.7) c h), oklch(from var(--brand, var(--ink)) max(l, 0.62) c h))); }";
+
+  // Opens a page in a theme, freezes motion, makes the page transparent and sizes the viewport to it.
+  async function load(pathname, theme, css = "") {
     await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: 900, deviceScaleFactor: 2, mobile: false });
-    await send("Page.navigate", { url: `${SITE}/` });
-    await sleep(3500); // fonts, photo and the pixel name intro
+    await send("Page.navigate", { url: `${SITE}${pathname}` });
+    await sleep(3500); // fonts, images and intro effects
     await evaluate(`(() => {
       document.documentElement.dataset.theme = "${theme}";
       const style = document.createElement("style");
-      style.textContent = "*, *::before, *::after { animation: none !important; transition: none !important; }"
+      style.textContent = ${JSON.stringify(
+        "*, *::before, *::after { animation: none !important; transition: none !important; }"
         + " html, body, .shell, .main, .column { background: transparent !important; }"
-        + " .nub-hint { display: none !important; }"
-        + " .capture-hide { visibility: hidden !important; }";
+        + " .nub-hint { display: none !important; } .capture-hide { visibility: hidden !important; }",
+      )} + ${JSON.stringify(css)};
       document.head.append(style);
     })()`);
     const height = await evaluate("document.documentElement.scrollHeight");
     await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height, deviceScaleFactor: 2, mobile: false });
     await sleep(1200);
+  }
 
-    // Regions, in page coordinates: each feature card and the Stack section. Each carries its visible text, for the fingerprint.
-    const regions = await evaluate(`(() => {
-      const box = (els) => {
-        const rs = els.map((e) => e.getBoundingClientRect());
-        const x = Math.min(...rs.map((r) => r.left)), y = Math.min(...rs.map((r) => r.top));
-        return { x, y: y + scrollY, w: Math.max(...rs.map((r) => r.right)) - x, h: Math.max(...rs.map((r) => r.bottom)) - y };
-      };
-      const text = (els) => els.map((e) => e.innerText.trim()).join(" | ");
-      const out = [];
-      document.querySelectorAll(".featured-stack > *").forEach((card) => {
+  // Region helpers, evaluated in the page: bounding box in page coordinates, and visible text.
+  const HELPERS = `
+    const box = (els) => {
+      const rs = els.map((e) => e.getBoundingClientRect());
+      const x = Math.min(...rs.map((r) => r.left)), y = Math.min(...rs.map((r) => r.top));
+      return { x, y: y + scrollY, w: Math.max(...rs.map((r) => r.right)) - x, h: Math.max(...rs.map((r) => r.bottom)) - y };
+    };
+    const text = (els) => els.map((e) => e.innerText.trim()).join(" | ");`;
+
+  const PAGES = [
+    // Home: each feature card.
+    { path: "/", css: "", regions: `(() => { ${HELPERS}
+      return [...document.querySelectorAll(".featured-stack > *")].map((card, index) => {
         const href = card.getAttribute("href") ?? card.querySelector("a")?.getAttribute("href") ?? "";
-        out.push({ name: "featured-" + href.split("/").filter(Boolean).pop(), href, text: text([card]), index: [...card.parentElement.children].indexOf(card), ...box([card]) });
+        return { name: "featured-" + href.split("/").filter(Boolean).pop(), href, index, text: text([card]), ...box([card]) };
       });
-      for (const section of document.querySelectorAll(".column > .section")) {
-        const label = section.querySelector(".section-head")?.textContent ?? "";
-        const key = ["Stack"].find((k) => label.startsWith(k));
-        if (key) out.push({ name: key.toLowerCase(), text: text([section]), ...box([section]) });
+    })()` },
+    // Stack page: every category with its logo cards, as one image. Four cards per row on a wider
+    // column and categories closer than on the site (88px), so 47 tools stay a reasonable length.
+    { path: "/stack/", css: " .column { max-width: 960px !important; gap: 36px !important; }"
+      + " .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } " + BRAND_LOGOS, regions: `(() => { ${HELPERS}
+      const groups = [...document.querySelectorAll(".column > .section")];
+      return [{ name: "stack", text: text(groups), ...box(groups) }];
+    })()` },
+  ];
+
+  for (const theme of ["light", "dark"]) {
+    for (const page of PAGES) {
+      await load(page.path, theme, page.css);
+      const regions = await evaluate(page.regions);
+
+      // What the images show, minus the animated parts (the feature cards' moving backgrounds differ
+      // on every capture): text and size per region, plus the site's stylesheet and image files,
+      // whose names change with their content. The workflow commits new images only when this changes.
+      if (theme === "light" && page.path === "/") {
+        fingerprint.styles = await evaluate(`[...document.styleSheets].map((s) => s.href).filter(Boolean).map((h) => new URL(h).pathname).sort()`);
       }
-      return out;
-    })()`);
+      for (const r of regions) fingerprint[`${r.name}-${theme}`] = { text: r.text, size: [Math.round(r.w), Math.round(r.h)] };
 
-    // What the images show, minus the animated parts (the feature cards' moving backgrounds differ
-    // on every capture): text and size per region, plus the site's stylesheet and image files, whose
-    // names change with their content. The workflow commits new images only when this changes.
-    if (theme === "light") {
-      fingerprint.styles = await evaluate(`[...document.styleSheets].map((s) => s.href).filter(Boolean).map((h) => new URL(h).pathname).sort()`);
-      fingerprint.images = await evaluate(`[...document.querySelectorAll(".hero img, .column img")].map((i) => new URL(i.currentSrc || i.src).pathname).sort()`);
-    }
-    for (const r of regions) fingerprint[`${r.name}-${theme}`] = { text: r.text, size: [Math.round(r.w), Math.round(r.h)] };
-
-    for (const r of regions) {
-      // A feature card sits 12px from the next one: hide its neighbours so the margin stays clean.
-      await evaluate(`[...document.querySelectorAll(".featured-stack > *")].forEach((c, i) => c.classList.toggle("capture-hide", ${r.index ?? -1} >= 0 && i !== ${r.index ?? -1}))`);
-      // Feature cards stack 12px apart on the site: a slim margin keeps them close in the README too.
-      const padY = r.index >= 0 ? 6 : PAD_Y;
-      const clip = { x: r.x - PAD_X, y: r.y - padY, width: r.w + PAD_X * 2, height: r.h + padY * 2, scale: 1 };
-      const shot = await send("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true });
-      const file = path.join(OUT, `${r.name}-${theme}.png`);
-      fs.writeFileSync(file, Buffer.from(shot.data, "base64"));
-      shots.push(`${path.basename(file)}  ${Math.round(clip.width * 2)}x${Math.round(clip.height * 2)}${r.href ? "  " + r.href : ""}`);
+      for (const r of regions) {
+        // A feature card sits 12px from the next one: hide its neighbours and keep a slim margin.
+        if (r.index !== undefined) {
+          await evaluate(`[...document.querySelectorAll(".featured-stack > *")].forEach((c, i) => c.classList.toggle("capture-hide", i !== ${r.index}))`);
+        }
+        const padY = r.index !== undefined ? 6 : PAD_Y;
+        const clip = { x: r.x - PAD_X, y: r.y - padY, width: r.w + PAD_X * 2, height: r.h + padY * 2, scale: 1 };
+        const shot = await send("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true });
+        const file = path.join(OUT, `${r.name}-${theme}.png`);
+        fs.writeFileSync(file, Buffer.from(shot.data, "base64"));
+        shots.push(`${path.basename(file)}  ${Math.round(clip.width * 2)}x${Math.round(clip.height * 2)}${r.href ? "  " + r.href : ""}`);
+      }
     }
   }
   fs.writeFileSync(path.join(OUT, "fingerprint.json"), JSON.stringify(fingerprint, null, 2) + "\n");
