@@ -94,14 +94,10 @@ try {
   const COLUMN = " .column { max-width: 960px !important; }";
 
   const PAGES = [
-    // Home: each feature card on a half-width column (desktop layout; the phone layout turns the
-    // cards into a sideways scroller), so the two sit side by side in the README; both get the
-    // taller one's height so their edges line up.
-    { path: "/", css: " .column { max-width: 482px !important; }", regions: `(() => { ${HELPERS}
-      const cards = [...document.querySelectorAll(".featured-stack > *")];
-      const tallest = Math.max(...cards.map((c) => c.getBoundingClientRect().height));
-      cards.forEach((c) => { c.style.minHeight = tallest + "px"; });
-      return cards.map((card, index) => {
+    // Home: each feature card, full width, on the same 960px column as the stack so GitHub scales
+    // all images alike.
+    { path: "/", css: COLUMN, regions: `(() => { ${HELPERS}
+      return [...document.querySelectorAll(".featured-stack > *")].map((card, index) => {
         const href = card.getAttribute("href") ?? card.querySelector("a")?.getAttribute("href") ?? "";
         return { name: "featured-" + href.split("/").filter(Boolean).pop(), href, index, text: text([card]), ...box([card]) };
       });
@@ -111,12 +107,12 @@ try {
     { path: "/stack/", css: COLUMN
       + " .column { gap: 0 !important; }"
       + " .column > :not(.section) { display: none !important; }"
-      + " .column > .section { display: grid !important; grid-template-columns: 150px 1fr; align-items: center; gap: 0 16px !important;"
+      + " .column > .section { display: grid !important; grid-template-columns: 164px 1fr; align-items: center; gap: 0 12px !important;"
       + " padding: 9px 0; border-top: 1px solid var(--line); }"
       + " .column > .section:last-of-type { border-bottom: 1px solid var(--line); }"
-      + " .tool-grid { display: flex !important; flex-wrap: wrap; gap: 6px !important; padding: 0 !important; border: 0 !important; }"
-      + " .tool-card { padding: 3px 10px 3px 3px !important; gap: 7px !important; font-size: 13px !important; border-radius: 9px !important; }"
-      + " .tool-card .pixel-tile { width: 26px !important; height: 22px !important; border-radius: 7px !important; }"
+      + " .tool-grid { display: flex !important; flex-wrap: wrap; gap: 5px !important; padding: 0 !important; border: 0 !important; }"
+      + " .tool-card { padding: 2px 8px 2px 2px !important; gap: 5px !important; font-size: 12px !important; border-radius: 8px !important; }"
+      + " .tool-card .pixel-tile { width: 22px !important; height: 20px !important; border-radius: 6px !important; }"
       + " .tool-card .pixel-tile .pixel { width: 16px !important; height: 16px !important; }"
       + " .tool-card-art { display: none !important; } " + BRAND_LOGOS, regions: `(() => { ${HELPERS}
       const groups = [...document.querySelectorAll(".column > .section")];

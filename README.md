@@ -5,13 +5,13 @@
 <a href="https://markmnl.dev/projects/tabas/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/featured-tabas-dark.png">
-    <img src="assets/featured-tabas-light.png" width="49%" alt="Tabas, a Windows app: design the kit, print it right. Offline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls. Read the case study.">
+    <img src="assets/featured-tabas-light.png" width="100%" alt="Tabas, a Windows app: design the kit, print it right. Offline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls. Read the case study.">
   </picture>
 </a>
 <a href="https://markmnl.dev/projects/sepanotch/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/featured-sepanotch-dark.png">
-    <img src="assets/featured-sepanotch-light.png" width="49%" alt="Sepanotch, for macOS, Windows, Android and iPhone: your AI limits, at the edge of the screen. Read the case study.">
+    <img src="assets/featured-sepanotch-light.png" width="100%" alt="Sepanotch, for macOS, Windows, Android and iPhone: your AI limits, at the edge of the screen. Read the case study.">
   </picture>
 </a>
 <a href="https://markmnl.dev/stack/">

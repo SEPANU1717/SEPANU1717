@@ -5,43 +5,43 @@
   "featured-tabas-light": {
     "text": "WINDOWS APP\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
     "size": [
-      482,
-      200
+      960,
+      177
     ]
   },
   "featured-sepanotch-light": {
     "text": "MACOS · WINDOWS · ANDROID · IPHONE\nSepanotch\nYour AI limits, at the edge of the screen.",
     "size": [
-      482,
-      200
+      960,
+      120
     ]
   },
   "stack-light": {
     "text": "Frontend · 08\nReact\nNext.js\nTypeScript\nJavaScript\nTailwind CSS\nThree.js\nHTML\nCSS | Backend · 07\nNode.js\nFastify\nNestJS\nRust\nPython\nC#\nJava | Desktop & mobile · 03\nTauri\nSwift\nKotlin | Testing & workflow · 05\nVitest\ncargo test\nTest-driven development (TDD)\nSpec-driven development (SDD)\nAgile | Data · 05\nPostgreSQL\nDrizzle ORM\nMySQL\nMSSQL\nSQL | Integrations · 07\nPayMongo\nClerk\nResend\nCloudflare R2\nUpstash Redis\nNeon\nSentry | AI tools · 03\nClaude Code\nChatGPT\nGemini | Tools & DevOps · 07\nGit\nGitHub Actions\nDocker\nLinux VPS\nCloudflare Tunnel\nVercel\nOracle Cloud (OCI) | Design · 02\nUI/UX design\nGraphic design",
     "size": [
       960,
-      458
+      388
     ]
   },
   "featured-tabas-dark": {
     "text": "WINDOWS APP\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
     "size": [
-      482,
-      200
+      960,
+      177
     ]
   },
   "featured-sepanotch-dark": {
     "text": "MACOS · WINDOWS · ANDROID · IPHONE\nSepanotch\nYour AI limits, at the edge of the screen.",
     "size": [
-      482,
-      200
+      960,
+      120
     ]
   },
   "stack-dark": {
     "text": "Frontend · 08\nReact\nNext.js\nTypeScript\nJavaScript\nTailwind CSS\nThree.js\nHTML\nCSS | Backend · 07\nNode.js\nFastify\nNestJS\nRust\nPython\nC#\nJava | Desktop & mobile · 03\nTauri\nSwift\nKotlin | Testing & workflow · 05\nVitest\ncargo test\nTest-driven development (TDD)\nSpec-driven development (SDD)\nAgile | Data · 05\nPostgreSQL\nDrizzle ORM\nMySQL\nMSSQL\nSQL | Integrations · 07\nPayMongo\nClerk\nResend\nCloudflare R2\nUpstash Redis\nNeon\nSentry | AI tools · 03\nClaude Code\nChatGPT\nGemini | Tools & DevOps · 07\nGit\nGitHub Actions\nDocker\nLinux VPS\nCloudflare Tunnel\nVercel\nOracle Cloud (OCI) | Design · 02\nUI/UX design\nGraphic design",
     "size": [
       960,
-      458
+      388
     ]
   }
 }
