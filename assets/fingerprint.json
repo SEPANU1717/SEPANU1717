@@ -35,13 +35,6 @@
       510
     ]
   },
-  "certifications-light": {
-    "text": "Certifications · 06\nAll certifications →\n\nAWS Academy Graduate: Cloud Foundations\n\nAmazon Web Services\nDec 2026\n\nBuilding RAG Apps Using MongoDB\n\nMongoDB\nAug 2026\n\nPrompt Like an Engineer\n\nCisco Networking Academy\nSep 2026",
-    "size": [
-      720,
-      229
-    ]
-  },
   "header-dark": {
     "text": "Mark Christianiel Manalo\n\nFull-Stack Developer · BSIT Student\n\nBatangas, Philippines\nOpen to internships | I build web and desktop apps end to end, tests first.",
     "size": [
@@ -68,13 +61,6 @@
     "size": [
       720,
       510
-    ]
-  },
-  "certifications-dark": {
-    "text": "Certifications · 06\nAll certifications →\n\nAWS Academy Graduate: Cloud Foundations\n\nAmazon Web Services\nDec 2026\n\nBuilding RAG Apps Using MongoDB\n\nMongoDB\nAug 2026\n\nPrompt Like an Engineer\n\nCisco Networking Academy\nSep 2026",
-    "size": [
-      720,
-      229
     ]
   }
 }

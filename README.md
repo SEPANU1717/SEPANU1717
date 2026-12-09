@@ -34,10 +34,3 @@ In my fourth year at STI College Balayan, leading development of my capstone and
     <img src="assets/stack-light.png" width="100%" alt="Stack. Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Three.js, HTML, CSS. Backend: Node.js, Fastify, NestJS, Rust, Python, C#, Java. Desktop and mobile: Tauri, Swift, Kotlin. Testing and workflow: Vitest, cargo test, test-driven development, spec-driven development, Agile. Data: PostgreSQL, Drizzle ORM, MySQL, MSSQL, SQL. Integrations: PayMongo, Clerk, Resend, Cloudflare R2, Upstash Redis, Neon, Sentry. AI tools: Claude Code, ChatGPT, Gemini. Tools and DevOps: Git, GitHub Actions, Docker, Linux VPS, Cloudflare Tunnel, Vercel, Oracle Cloud. Design: UI/UX design, graphic design.">
   </picture>
 </a>
-
-<a href="https://markmnl.dev/certifications/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/certifications-dark.png">
-    <img src="assets/certifications-light.png" width="100%" alt="Certifications: AWS Academy Graduate, Cloud Foundations (Amazon Web Services, Dec 2026); Building RAG Apps Using MongoDB (MongoDB, Aug 2026); Prompt Like an Engineer (Cisco Networking Academy, Sep 2026). All six, with verification links, on the certifications page.">
-  </picture>
-</a>

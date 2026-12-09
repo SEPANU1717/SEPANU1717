@@ -65,9 +65,9 @@ try {
       style.textContent = "*, *::before, *::after { animation: none !important; transition: none !important; }"
         + " html, body, .shell, .main, .column { background: transparent !important; }"
         // Not clickable inside an image (the whole picture is one link), so not drawn: the résumé
-        // button, the certificate links; plus the bio below the lead line, which the README has as text.
+        // button; plus the bio below the lead line, which the README has as text.
         + " .profile-resume, .bio p:not(:first-child), .profile-more { visibility: hidden !important; }"
-        + " .cert-links, .nub-hint { display: none !important; }"
+        + " .nub-hint { display: none !important; }"
         + " .capture-hide { visibility: hidden !important; }";
       document.head.append(style);
     })()`);
@@ -76,7 +76,7 @@ try {
     await sleep(1200);
 
     // Regions, in page coordinates: the header (photo to lead line), each feature card, and the
-    // Stack and Certifications sections. Each carries its visible text, for the fingerprint.
+    // Stack section. Each carries its visible text, for the fingerprint.
     const regions = await evaluate(`(() => {
       const box = (els) => {
         const rs = els.map((e) => e.getBoundingClientRect());
@@ -92,7 +92,7 @@ try {
       });
       for (const section of document.querySelectorAll(".column > .section")) {
         const label = section.querySelector(".section-head")?.textContent ?? "";
-        const key = ["Stack", "Certifications"].find((k) => label.startsWith(k));
+        const key = ["Stack"].find((k) => label.startsWith(k));
         if (key) out.push({ name: key.toLowerCase(), text: text([section]), ...box([section]) });
       }
       return out;
