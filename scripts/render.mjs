@@ -51,6 +51,7 @@ try {
   await send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } });
   fs.mkdirSync(OUT, { recursive: true });
   const shots = [];
+  const fingerprint = {};
 
   for (const theme of ["light", "dark"]) {
     await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: 900, deviceScaleFactor: 2, mobile: false });
@@ -73,25 +74,36 @@ try {
     await sleep(1200);
 
     // Regions, in page coordinates: the header (photo to lead line), each feature card, and the
-    // Projects, Stack and Certifications sections.
+    // Stack and Certifications sections. Each carries its visible text, for the fingerprint.
     const regions = await evaluate(`(() => {
       const box = (els) => {
         const rs = els.map((e) => e.getBoundingClientRect());
         const x = Math.min(...rs.map((r) => r.left)), y = Math.min(...rs.map((r) => r.top));
         return { x, y: y + scrollY, w: Math.max(...rs.map((r) => r.right)) - x, h: Math.max(...rs.map((r) => r.bottom)) - y };
       };
-      const out = [{ name: "header", ...box([document.querySelector(".profile-top"), document.querySelector(".bio p")]) }];
+      const text = (els) => els.map((e) => e.innerText.trim()).join(" | ");
+      const head = [document.querySelector(".profile-top"), document.querySelector(".bio p")];
+      const out = [{ name: "header", text: text(head), ...box(head) }];
       document.querySelectorAll(".featured-stack > *").forEach((card) => {
         const href = card.getAttribute("href") ?? card.querySelector("a")?.getAttribute("href") ?? "";
-        out.push({ name: "featured-" + href.split("/").filter(Boolean).pop(), href, index: [...card.parentElement.children].indexOf(card), ...box([card]) });
+        out.push({ name: "featured-" + href.split("/").filter(Boolean).pop(), href, text: text([card]), index: [...card.parentElement.children].indexOf(card), ...box([card]) });
       });
       for (const section of document.querySelectorAll(".column > .section")) {
         const label = section.querySelector(".section-head")?.textContent ?? "";
         const key = ["Stack", "Certifications"].find((k) => label.startsWith(k));
-        if (key) out.push({ name: key.toLowerCase(), ...box([section]) });
+        if (key) out.push({ name: key.toLowerCase(), text: text([section]), ...box([section]) });
       }
       return out;
     })()`);
+
+    // What the images show, minus the animated parts (the feature cards' moving backgrounds differ
+    // on every capture): text and size per region, plus the site's stylesheet and image files, whose
+    // names change with their content. The workflow commits new images only when this changes.
+    if (theme === "light") {
+      fingerprint.styles = await evaluate(`[...document.styleSheets].map((s) => s.href).filter(Boolean).map((h) => new URL(h).pathname).sort()`);
+      fingerprint.images = await evaluate(`[...document.querySelectorAll(".hero img, .column img")].map((i) => new URL(i.currentSrc || i.src).pathname).sort()`);
+    }
+    for (const r of regions) fingerprint[`${r.name}-${theme}`] = { text: r.text, size: [Math.round(r.w), Math.round(r.h)] };
 
     for (const r of regions) {
       // A feature card sits 12px from the next one: hide its neighbours so the margin stays clean.
@@ -105,6 +117,7 @@ try {
       shots.push(`${path.basename(file)}  ${Math.round(clip.width * 2)}x${Math.round(clip.height * 2)}${r.href ? "  " + r.href : ""}`);
     }
   }
+  fs.writeFileSync(path.join(OUT, "fingerprint.json"), JSON.stringify(fingerprint, null, 2) + "\n");
   console.log(shots.join("\n"));
   ws.close();
 } finally {
