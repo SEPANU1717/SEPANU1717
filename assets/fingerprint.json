@@ -1,0 +1,80 @@
+{
+  "styles": [
+    "/_next/static/chunks/14t8ou42gwzjn.css"
+  ],
+  "images": [
+    "/avatar-light.webp",
+    "/avatar.webp",
+    "/pixel/thumbs/gwacalculator.webp"
+  ],
+  "header-light": {
+    "text": "Mark Christianiel Manalo\n\nFull-Stack Developer · BSIT Student\n\nBatangas, Philippines\nOpen to internships | I build web and desktop apps end to end, tests first.",
+    "size": [
+      720,
+      192
+    ]
+  },
+  "featured-tabas-light": {
+    "text": "WINDOWS APP\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
+    "size": [
+      720,
+      177
+    ]
+  },
+  "featured-sepanotch-light": {
+    "text": "MACOS · WINDOWS · ANDROID · IPHONE\nSepanotch\nYour AI limits, at the edge of the screen.",
+    "size": [
+      720,
+      120
+    ]
+  },
+  "stack-light": {
+    "text": "Stack · 47\nFull stack →\nFrontend\nReact, Next.js, TypeScript, JavaScript, Tailwind CSS, Three.js, HTML, CSS\nBackend\nNode.js, Fastify, NestJS, Rust, Python, C#, Java\nDesktop & mobile\nTauri, Swift, Kotlin\nTesting & workflow\nVitest, cargo test, Test-driven development (TDD), Spec-driven development (SDD), Agile\nData\nPostgreSQL, Drizzle ORM, MySQL, MSSQL, SQL\nIntegrations\nPayMongo, Clerk, Resend, Cloudflare R2, Upstash Redis, Neon, Sentry\nAI tools\nClaude Code, ChatGPT, Gemini\nTools & DevOps\nGit, GitHub Actions, Docker, Linux VPS, Cloudflare Tunnel, Vercel, Oracle Cloud (OCI)\nDesign\nUI/UX design, Graphic design",
+    "size": [
+      720,
+      510
+    ]
+  },
+  "certifications-light": {
+    "text": "Certifications · 06\nAll certifications →\n\nAWS Academy Graduate: Cloud Foundations\n\nAmazon Web Services\nDec 2026\n\nBuilding RAG Apps Using MongoDB\n\nMongoDB\nAug 2026\n\nPrompt Like an Engineer\n\nCisco Networking Academy\nSep 2026",
+    "size": [
+      720,
+      229
+    ]
+  },
+  "header-dark": {
+    "text": "Mark Christianiel Manalo\n\nFull-Stack Developer · BSIT Student\n\nBatangas, Philippines\nOpen to internships | I build web and desktop apps end to end, tests first.",
+    "size": [
+      720,
+      192
+    ]
+  },
+  "featured-tabas-dark": {
+    "text": "WINDOWS APP\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
+    "size": [
+      720,
+      177
+    ]
+  },
+  "featured-sepanotch-dark": {
+    "text": "MACOS · WINDOWS · ANDROID · IPHONE\nSepanotch\nYour AI limits, at the edge of the screen.",
+    "size": [
+      720,
+      120
+    ]
+  },
+  "stack-dark": {
+    "text": "Stack · 47\nFull stack →\nFrontend\nReact, Next.js, TypeScript, JavaScript, Tailwind CSS, Three.js, HTML, CSS\nBackend\nNode.js, Fastify, NestJS, Rust, Python, C#, Java\nDesktop & mobile\nTauri, Swift, Kotlin\nTesting & workflow\nVitest, cargo test, Test-driven development (TDD), Spec-driven development (SDD), Agile\nData\nPostgreSQL, Drizzle ORM, MySQL, MSSQL, SQL\nIntegrations\nPayMongo, Clerk, Resend, Cloudflare R2, Upstash Redis, Neon, Sentry\nAI tools\nClaude Code, ChatGPT, Gemini\nTools & DevOps\nGit, GitHub Actions, Docker, Linux VPS, Cloudflare Tunnel, Vercel, Oracle Cloud (OCI)\nDesign\nUI/UX design, Graphic design",
+    "size": [
+      720,
+      510
+    ]
+  },
+  "certifications-dark": {
+    "text": "Certifications · 06\nAll certifications →\n\nAWS Academy Graduate: Cloud Foundations\n\nAmazon Web Services\nDec 2026\n\nBuilding RAG Apps Using MongoDB\n\nMongoDB\nAug 2026\n\nPrompt Like an Engineer\n\nCisco Networking Academy\nSep 2026",
+    "size": [
+      720,
+      229
+    ]
+  }
+}
