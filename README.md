@@ -14,7 +14,6 @@
     <img src="assets/featured-sepanotch-light.png" width="100%" alt="Sepanotch, for macOS, Windows, Android and iPhone: your AI limits, at the edge of the screen. Read the case study.">
   </picture>
 </a>
-
 <a href="https://markmnl.dev/stack/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.png">

@@ -19,9 +19,9 @@ const CHROME = process.env.CHROME ?? {
 }[process.platform] ?? "google-chrome";
 const PORT = 9399;
 const WIDTH = 1440; // desktop layout: the site's content column is 720px wide
-// Margin around each capture: tall enough for card shadows, almost none at the sides so the
+// Margin around each capture: just enough for card shadows, almost none at the sides so the
 // images line up with the README's text.
-const PAD_Y = 24;
+const PAD_Y = 10;
 const PAD_X = 2;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -88,18 +88,28 @@ try {
     };
     const text = (els) => els.map((e) => e.innerText.trim()).join(" | ");`;
 
+  // A README is about 830px wide on github.com: a 960px capture scales to roughly GitHub's text size.
+  const COLUMN = " .column { max-width: 960px !important; }";
+
   const PAGES = [
-    // Home: each feature card.
-    { path: "/", css: "", regions: `(() => { ${HELPERS}
+    // Home: each feature card. Captured on the same 960px column as the stack, so GitHub scales
+    // both images alike (to about its own text size).
+    { path: "/", css: COLUMN, regions: `(() => { ${HELPERS}
       return [...document.querySelectorAll(".featured-stack > *")].map((card, index) => {
         const href = card.getAttribute("href") ?? card.querySelector("a")?.getAttribute("href") ?? "";
         return { name: "featured-" + href.split("/").filter(Boolean).pop(), href, index, text: text([card]), ...box([card]) };
       });
     })()` },
-    // Stack page: every category with its logo cards, as one image. Four cards per row on a wider
-    // column and categories closer than on the site (88px), so 47 tools stay a reasonable length.
-    { path: "/stack/", css: " .column { max-width: 960px !important; gap: 36px !important; }"
-      + " .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } " + BRAND_LOGOS, regions: `(() => { ${HELPERS}
+    // Stack page: every category with its logo cards, as one compact image. Categories flow in two
+    // balanced columns (small ones like Design pack under bigger ones instead of leaving half-empty
+    // rows), two compact cards per row; the page title and footer are left out.
+    { path: "/stack/", css: COLUMN
+      + " .column { display: block !important; columns: 2; column-gap: 28px; }"
+      + " .column > :not(.section) { display: none !important; }"
+      + " .column > .section { break-inside: avoid; gap: 8px !important; margin-bottom: 22px; }"
+      + " .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; padding-top: 10px !important; }"
+      + " .tool-card { padding: 4px 10px 4px 4px !important; gap: 10px !important; font-size: 14px !important; }"
+      + " .tool-card .pixel-tile { width: 40px !important; height: 32px !important; } " + BRAND_LOGOS, regions: `(() => { ${HELPERS}
       const groups = [...document.querySelectorAll(".column > .section")];
       return [{ name: "stack", text: text(groups), ...box(groups) }];
     })()` },
@@ -119,11 +129,11 @@ try {
       for (const r of regions) fingerprint[`${r.name}-${theme}`] = { text: r.text, size: [Math.round(r.w), Math.round(r.h)] };
 
       for (const r of regions) {
-        // A feature card sits 12px from the next one: hide its neighbours and keep a slim margin.
+        // A feature card sits 12px from the next one: hide its neighbours.
         if (r.index !== undefined) {
           await evaluate(`[...document.querySelectorAll(".featured-stack > *")].forEach((c, i) => c.classList.toggle("capture-hide", i !== ${r.index}))`);
         }
-        const padY = r.index !== undefined ? 6 : PAD_Y;
+        const padY = PAD_Y;
         const clip = { x: r.x - PAD_X, y: r.y - padY, width: r.w + PAD_X * 2, height: r.h + padY * 2, scale: 1 };
         const shot = await send("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true });
         const file = path.join(OUT, `${r.name}-${theme}.png`);
