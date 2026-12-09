@@ -32,9 +32,11 @@ const chrome = spawn(CHROME, [...flags, "about:blank"]);
 
 try {
   let targets;
-  for (let i = 0; i < 50 && !targets; i++) {
+  // Chrome can take a while to start on a cold CI machine: wait up to 30s.
+  for (let i = 0; i < 150 && !targets; i++) {
     try { targets = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); } catch { await sleep(200); }
   }
+  if (!targets) throw new Error(`Chrome did not start (tried ${CHROME}); set CHROME to its path.`);
   const ws = new WebSocket(targets.find((t) => t.type === "page").webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener("open", r));
   let seq = 0;
