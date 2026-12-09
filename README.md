@@ -2,19 +2,6 @@
      profile looks like the site. A weekly workflow re-renders them; after a site change, run it by
      hand: Actions → Render README images → Run workflow. -->
 
-<a href="https://markmnl.dev">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-    <img src="assets/header-light.png" width="100%" alt="Mark Christianiel Manalo. Full-Stack Developer · BSIT Student. Batangas, Philippines. Open to internships. I build web and desktop apps end to end, tests first.">
-  </picture>
-</a>
-
-In my fourth year at STI College Balayan, leading development of my capstone and freelancing as a web developer. Looking for an **internship in software development or QA**.
-
-**[Portfolio](https://markmnl.dev)** &nbsp;·&nbsp; [Case studies](https://markmnl.dev/projects/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/mark-christianiel-manalo/)
-
-<br>
-
 <a href="https://markmnl.dev/projects/tabas/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/featured-tabas-dark.png">

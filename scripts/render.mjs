@@ -64,9 +64,6 @@ try {
       const style = document.createElement("style");
       style.textContent = "*, *::before, *::after { animation: none !important; transition: none !important; }"
         + " html, body, .shell, .main, .column { background: transparent !important; }"
-        // Not clickable inside an image (the whole picture is one link), so not drawn: the résumé
-        // button; plus the bio below the lead line, which the README has as text.
-        + " .profile-resume, .bio p:not(:first-child), .profile-more { visibility: hidden !important; }"
         + " .nub-hint { display: none !important; }"
         + " .capture-hide { visibility: hidden !important; }";
       document.head.append(style);
@@ -75,8 +72,7 @@ try {
     await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height, deviceScaleFactor: 2, mobile: false });
     await sleep(1200);
 
-    // Regions, in page coordinates: the header (photo to lead line), each feature card, and the
-    // Stack section. Each carries its visible text, for the fingerprint.
+    // Regions, in page coordinates: each feature card and the Stack section. Each carries its visible text, for the fingerprint.
     const regions = await evaluate(`(() => {
       const box = (els) => {
         const rs = els.map((e) => e.getBoundingClientRect());
@@ -84,8 +80,7 @@ try {
         return { x, y: y + scrollY, w: Math.max(...rs.map((r) => r.right)) - x, h: Math.max(...rs.map((r) => r.bottom)) - y };
       };
       const text = (els) => els.map((e) => e.innerText.trim()).join(" | ");
-      const head = [document.querySelector(".profile-top"), document.querySelector(".bio p")];
-      const out = [{ name: "header", text: text(head), ...box(head) }];
+      const out = [];
       document.querySelectorAll(".featured-stack > *").forEach((card) => {
         const href = card.getAttribute("href") ?? card.querySelector("a")?.getAttribute("href") ?? "";
         out.push({ name: "featured-" + href.split("/").filter(Boolean).pop(), href, text: text([card]), index: [...card.parentElement.children].indexOf(card), ...box([card]) });

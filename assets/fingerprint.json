@@ -7,13 +7,6 @@
     "/avatar.webp",
     "/pixel/thumbs/gwacalculator.webp"
   ],
-  "header-light": {
-    "text": "Mark Christianiel Manalo\n\nFull-Stack Developer · BSIT Student\n\nBatangas, Philippines\nOpen to internships | I build web and desktop apps end to end, tests first.",
-    "size": [
-      720,
-      192
-    ]
-  },
   "featured-tabas-light": {
     "text": "WINDOWS APP\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
     "size": [
@@ -33,13 +26,6 @@
     "size": [
       720,
       510
-    ]
-  },
-  "header-dark": {
-    "text": "Mark Christianiel Manalo\n\nFull-Stack Developer · BSIT Student\n\nBatangas, Philippines\nOpen to internships | I build web and desktop apps end to end, tests first.",
-    "size": [
-      720,
-      192
     ]
   },
   "featured-tabas-dark": {
