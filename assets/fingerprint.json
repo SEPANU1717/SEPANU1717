@@ -1,19 +1,19 @@
 {
   "styles": [
-    "/_next/static/chunks/14t8ou42gwzjn.css"
+    "/_next/static/chunks/3ttdu_e2gsszc.css"
   ],
+  "featured-sudo-light": {
+    "text": "sudo\nWEB APP\nPass your EHE exam, with a study buddy.\n340 practice questions, flashcards and a timed mock exam. Free, no sign-up.",
+    "size": [
+      960,
+      208
+    ]
+  },
   "featured-tabas-light": {
-    "text": "WINDOWS APP\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
+    "text": "WINDOWS APP · IN PROGRESS\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
     "size": [
       960,
       177
-    ]
-  },
-  "featured-sepanotch-light": {
-    "text": "MACOS · WINDOWS · ANDROID · IPHONE\nSepanotch\nYour AI limits, at the edge of the screen.",
-    "size": [
-      960,
-      120
     ]
   },
   "stack-light": {
@@ -23,18 +23,18 @@
       388
     ]
   },
+  "featured-sudo-dark": {
+    "text": "sudo\nWEB APP\nPass your EHE exam, with a study buddy.\n340 practice questions, flashcards and a timed mock exam. Free, no sign-up.",
+    "size": [
+      960,
+      208
+    ]
+  },
   "featured-tabas-dark": {
-    "text": "WINDOWS APP\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
+    "text": "WINDOWS APP · IN PROGRESS\nTabas\nDesign the kit. Print it right.\nOffline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls",
     "size": [
       960,
       177
-    ]
-  },
-  "featured-sepanotch-dark": {
-    "text": "MACOS · WINDOWS · ANDROID · IPHONE\nSepanotch\nYour AI limits, at the edge of the screen.",
-    "size": [
-      960,
-      120
     ]
   },
   "stack-dark": {

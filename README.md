@@ -2,16 +2,16 @@
      profile looks like the site. A weekly workflow re-renders them; after a site change, run it by
      hand: Actions → Render README images → Run workflow. -->
 
+<a href="https://markmnl.cv/projects/sudo/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/featured-sudo-dark.png">
+    <img src="assets/featured-sudo-light.png" width="100%" alt="Sudo, a web app: pass your EHE exam, with a study buddy. 340 practice questions, flashcards and a timed mock exam. Free, no sign-up. Read the case study.">
+  </picture>
+</a>
 <a href="https://markmnl.dev/projects/tabas/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/featured-tabas-dark.png">
-    <img src="assets/featured-tabas-light.png" width="100%" alt="Tabas, a Windows app: design the kit, print it right. Offline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls. Read the case study.">
-  </picture>
-</a>
-<a href="https://markmnl.dev/projects/sepanotch/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/featured-sepanotch-dark.png">
-    <img src="assets/featured-sepanotch-light.png" width="100%" alt="Sepanotch, for macOS, Windows, Android and iPhone: your AI limits, at the edge of the screen. Read the case study.">
+    <img src="assets/featured-tabas-light.png" width="100%" alt="Tabas, a Windows app in progress: design the kit, print it right. Offline Windows app that designs team sportswear in 2D and 3D and exports print-ready rolls. Read the case study.">
   </picture>
 </a>
 <a href="https://markmnl.dev/stack/">
